@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laxmi Vilas Palace — Digital Heritage Guide</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <style>
+    /* ── CSS Custom Properties ── */
+    :root {
+      --bg:         #F7F3EE;
+      --surface:    #FFFFFF;
+      --sidebar-bg: #FAF6F1;
+      --text:       #1C1917;
+      --text-muted: #78716C;
+      --accent:     #B8860B;
+      --border:     #E7E5E4;
+      --header-h:   64px;
+      --sidebar-w:  260px;
+    }
+
+    body.dark {
+      --bg:         #0C0A09;
+      --surface:    #1C1917;
+      --sidebar-bg: #161412;
+      --text:       #F7F3EE;
+      --text-muted: #A8A29E;
+      --accent:     #D4A017;
+      --border:     #292524;
+    }
+
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.2s, color 0.2s;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+  </style>
+</head>
+<body>
+
+  <!-- SCREEN 1: Welcome -->
+  <div id="screen-welcome"></div>
+
+  <!-- SCREEN 2: Main App -->
+  <div id="screen-app" style="display:none;"></div>
+
+  <!-- SCREEN 3: End -->
+  <div id="screen-end" style="display:none;"></div>
+
+  <script>
+    // placeholder — expanded in later tasks
+  </script>
+</body>
+</html>
