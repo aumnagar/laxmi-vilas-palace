@@ -390,6 +390,72 @@
       font-style: normal;
       color: var(--text);
     }
+
+    /* ── Timeline ── */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0.35rem;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 1.75rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -1.7rem;
+      top: 0.35rem;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+    }
+
+    .timeline-year {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-event {
+      font-size: 0.875rem;
+      color: var(--text);
+      line-height: 1.5;
+      font-weight: 500;
+    }
+
+    .timeline-detail {
+      font-size: 0.825rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-top: 0.2rem;
+    }
+
+    .timeline-era {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--text);
+      margin: 2rem 0 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--border);
+    }
   </style>
 </head>
 <body>
@@ -563,6 +629,117 @@
         <div class="card-body">Active royal residence of Samarjitsinh Gaekwad and family; partially open to the public</div>
       </div>
     </div>
+    `;
+
+    pageData.history = `
+      <h2 class="section-title">History</h2>
+      <div class="section-title-bar"></div>
+      <p class="section-intro">The story of Laxmi Vilas Palace spans over 600 years — from the ancient city of Virakshetra, through Maratha conquest, British colonial rule, to India's independence and a continuing royal dynasty.</p>
+
+      <p class="timeline-era">Pre-Gaekwad Era</p>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">8th Century CE</div>
+          <div class="timeline-event">Early settlement at Vadodara</div>
+          <div class="timeline-detail">The city, derived from Sanskrit <em>vatodara</em> ("in the heart of the banyan tree"), flourished under the Chavda dynasty. Known as Virakshetra — "land of warriors."</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1458–1484</div>
+          <div class="timeline-event">Gujarat Sultanate dominance</div>
+          <div class="timeline-detail">Sultan Mahmud Begada made nearby Champaner his capital. Baroda served as a key transit point between the political capital and major coastal ports.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1535</div>
+          <div class="timeline-event">Mughal conquest</div>
+          <div class="timeline-detail">Emperor Humayun defeated the Gujarat Sultanate. Baroda passed into the Mughal administrative sphere for nearly two centuries.</div>
+        </div>
+      </div>
+
+      <p class="timeline-era">Gaekwad Dynasty Founding (1721–1877)</p>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">Early 1720s</div>
+          <div class="timeline-event">Pilaji Rao Gaekwad establishes Gaekwad power</div>
+          <div class="timeline-detail">Descending from Maratha generals who served under the Peshwa, Pilaji Rao was appointed to collect revenues from Gujarat and began expanding his control.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1721</div>
+          <div class="timeline-event">Conquest of Baroda</div>
+          <div class="timeline-detail">Pilaji Rao Gaekwad formally conquered Baroda from the Mughal Empire, establishing the Gaekwad seat of power with support from Peshwa Bajirao I.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1802</div>
+          <div class="timeline-event">Treaty of Cambey — British suzerainty</div>
+          <div class="timeline-detail">The Gaekwads signed the Treaty of Cambey (Khambhat) on March 15, recognizing British suzerainty in exchange for local autonomy. Baroda became a protected princely state.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1875</div>
+          <div class="timeline-event">Sayajirao Gaekwad III ascends</div>
+          <div class="timeline-detail">At age 12, Sayajirao III was adopted into the royal family and ascended to the throne. His 64-year reign would transform Baroda into one of India's most progressive princely states.</div>
+        </div>
+      </div>
+
+      <p class="timeline-era">Construction Era (1878–1890)</p>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">1878</div>
+          <div class="timeline-event">Construction begins</div>
+          <div class="timeline-detail">Major Charles Mant (British Army engineer) begins construction of Laxmi Vilas Palace. Total budget: £180,000.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">~1881</div>
+          <div class="timeline-event">Mant dies mid-project</div>
+          <div class="timeline-detail">Major Mant passed away before the palace was completed. Robert Fellowes Chisholm took over and supervised the remaining years of construction.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1890</div>
+          <div class="timeline-event">Palace completed — world's largest private residence</div>
+          <div class="timeline-detail">At completion, Laxmi Vilas Palace was the largest private residence in the world. 12 Venetian craftsmen from the Murano Company spent 18 months laying the Darbar Hall's mosaic floor alone.</div>
+        </div>
+      </div>
+
+      <p class="timeline-era">Royal Peak &amp; Colonial Era (1890–1947)</p>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">1890–1939</div>
+          <div class="timeline-event">Sayajirao III's transformative reign</div>
+          <div class="timeline-detail">Abolished untouchability, introduced compulsory free primary education, founded the Maharaja Sayajirao University of Baroda, patronized painter Raja Ravi Varma, and sponsored B.R. Ambedkar's scholarship to Columbia University.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1911</div>
+          <div class="timeline-event">Delhi Durbar incident</div>
+          <div class="timeline-detail">Sayajirao Gaekwad III gave a partial bow to King George V at the Delhi Durbar — widely interpreted as a subtle act of defiance against British colonial authority.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1930s</div>
+          <div class="timeline-event">18-hole golf course created</div>
+          <div class="timeline-detail">Maharaja Pratapsinh created the palace's golf course for European guests. It still operates today as the Baroda Golf Club.</div>
+        </div>
+      </div>
+
+      <p class="timeline-era">Post-Independence &amp; Modern Era (1947–Present)</p>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">1947</div>
+          <div class="timeline-event">Accession to India</div>
+          <div class="timeline-detail">Maharaja Pratapsinhrao acceded Baroda State to the Union of India upon independence. The Gaekwads transitioned from political rulers to ceremonial royalty.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1961</div>
+          <div class="timeline-event">Maharaja Fateh Singh Museum inaugurated</div>
+          <div class="timeline-detail">The museum opened on April 1961, housed in the former Motibaug School. Art historian Dr. Hermann Goetz guided its adaptation of the royal art collection for public display.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1990s</div>
+          <div class="timeline-event">Golf course opened to public</div>
+          <div class="timeline-detail">Samarjitsinh Gaekwad renovated the historic 18-hole golf course and opened it to the public as the Baroda Golf Club.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2012</div>
+          <div class="timeline-event">Samarjitsinh Gaekwad crowned</div>
+          <div class="timeline-detail">On June 22, 2012, Samarjitsinh Gaekwad was formally crowned in a traditional ceremony at the palace, becoming the current head of the Gaekwad royal family.</div>
+        </div>
+      </div>
     `;
 
     // ── Map (populated in Task 8) ──
