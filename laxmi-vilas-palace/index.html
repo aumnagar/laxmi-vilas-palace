@@ -566,6 +566,10 @@
       <p class="subtitle">Vadodara · Gujarat · India</p>
       <h1>Laxmi Vilas Palace</h1>
       <p class="tagline">A living palace. A 600-year legacy.</p>
+      <p style="font-size:0.8rem; color:#57534E; margin-bottom:2rem; line-height:1.7;">
+        Built in 1890 · Indo-Saracenic architecture · 500+ acres · 170 rooms<br>
+        Home to the Gaekwad royal family for over 130 years
+      </p>
       <button class="btn-primary" onclick="showScreen('app')">Begin Tour</button>
     </div>
   </div>
@@ -668,8 +672,13 @@
     (function () {
       if (localStorage.getItem('lvp-theme') === 'dark') {
         document.body.classList.add('dark');
-        // theme-btn not in DOM yet on first run, handled after app screen opens
       }
+      document.addEventListener('DOMContentLoaded', function () {
+        if (document.body.classList.contains('dark')) {
+          const btn = document.getElementById('theme-btn');
+          if (btn) btn.textContent = 'Light Mode';
+        }
+      });
     })();
 
     // ── Page Content (populated in later tasks) ──
