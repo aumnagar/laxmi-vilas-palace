@@ -520,6 +520,42 @@
       padding-bottom: 0.4rem;
       border-bottom: 1px solid var(--border);
     }
+
+    /* ── Map ── */
+    #map-container {
+      width: 100%;
+      height: 520px;
+      border: 1px solid var(--border);
+      margin: 1.5rem 0 1rem;
+    }
+
+    .map-reset-btn {
+      display: inline-block;
+      margin-bottom: 1.5rem;
+      background: none;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 0.4rem 1rem;
+      font-size: 0.8rem;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .map-reset-btn:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .lvp-marker {
+      width: 12px;
+      height: 12px;
+      background: #B8860B;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 0 2px #B8860B;
+    }
   </style>
 </head>
 <body>
@@ -1171,9 +1207,60 @@
       </table>
     `;
 
+    pageData.map = `
+      <h2 class="section-title">Interactive Map</h2>
+      <div class="section-title-bar"></div>
+      <p class="section-intro">The Laxmi Vilas Palace estate spans over 500 acres in central Vadodara. Click any marker to learn about that landmark within the complex.</p>
+      <div id="map-container"></div>
+      <button class="map-reset-btn" onclick="resetMap()">Reset View</button>
+      <p style="font-size:0.8rem; color:var(--text-muted);">Map data © OpenStreetMap contributors</p>
+    `;
+
     // ── Map (populated in Task 8) ──
     let mapInstance = null;
-    function initMap() {}
+
+    function initMap() {
+      if (mapInstance) return; // already initialized
+
+      mapInstance = L.map('map-container').setView([22.3003, 73.1815], 16);
+
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap contributors',
+        maxZoom: 19,
+      }).addTo(mapInstance);
+
+      const goldIcon = L.divIcon({
+        className: '',
+        html: '<div class="lvp-marker"></div>',
+        iconSize: [12, 12],
+        iconAnchor: [6, 6],
+        popupAnchor: [0, -10],
+      });
+
+      const landmarks = [
+        { coords: [22.3003, 73.1815], name: 'Main Palace Building',         desc: 'The central royal residence. Darbar Hall, royal apartments, and three of Gujarat\'s first elevators.' },
+        { coords: [22.2998, 73.1822], name: 'Maharaja Fateh Singh Museum',  desc: 'Former Motibaug School. Houses 25+ original Raja Ravi Varma paintings and royal artifacts. Inaugurated 1961.' },
+        { coords: [22.3010, 73.1808], name: 'Moti Baug Palace',             desc: 'Adjacent historical structure. An older, more intimate royal residence within the estate.' },
+        { coords: [22.3018, 73.1820], name: 'Moti Bagh Cricket Ground',     desc: 'Home ground of Baroda Cricket Association. Hosts Ranji Trophy and domestic matches.' },
+        { coords: [22.2990, 73.1800], name: 'Baroda Golf Club',             desc: 'Original 18-hole course created in the 1930s. Renovated and opened to the public in the 1990s.' },
+        { coords: [22.3005, 73.1795], name: 'Sunken Garden',                desc: 'Designed by William Goldring (Kew Gardens, London). Features marble and bronze sculptures.' },
+        { coords: [22.2995, 73.1830], name: 'LVP Banquets & Conventions',   desc: 'Commercial venue for weddings and corporate events, operated by the Gaekwad family enterprise.' },
+        { coords: [22.3015, 73.1810], name: 'Main Ceremonial Gate',         desc: 'The primary south entrance to the palace estate from Laxmi Vilas Palace Road.' },
+        { coords: [22.3008, 73.1825], name: 'Sayaji Vad (Banyan Tree)',     desc: 'A 100+ year-old banyan tree on the palace grounds. Peacocks and migratory birds inhabit this area.' },
+      ];
+
+      landmarks.forEach(({ coords, name, desc }) => {
+        L.marker(coords, { icon: goldIcon })
+          .addTo(mapInstance)
+          .bindPopup(`<strong style="font-family:'Playfair Display',serif;">${name}</strong><br><span style="font-size:0.8rem;color:#78716C;">${desc}</span>`, { maxWidth: 220 });
+      });
+    }
+
+    function resetMap() {
+      if (mapInstance) {
+        mapInstance.setView([22.3003, 73.1815], 16);
+      }
+    }
   </script>
 </body>
 </html>
