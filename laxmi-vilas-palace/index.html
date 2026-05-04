@@ -288,6 +288,108 @@
         padding: 1.5rem 1.25rem;
       }
     }
+
+    /* ── Shared Section Styles ── */
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title-bar {
+      width: 48px;
+      height: 2px;
+      background: var(--accent);
+      margin-bottom: 1.75rem;
+    }
+
+    .section-intro {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+      max-width: 680px;
+    }
+
+    /* ── Cards ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.25rem 1.5rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    .card-body {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ── Stat Grid ── */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.25rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .stat-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--accent);
+    }
+
+    .stat-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    /* ── Blockquote / Callout ── */
+    .callout {
+      border-left: 3px solid var(--accent);
+      padding: 1rem 1.5rem;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin: 1.5rem 0;
+    }
+
+    .callout p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    .callout strong {
+      font-style: normal;
+      color: var(--text);
+    }
   </style>
 </head>
 <body>
@@ -406,6 +508,62 @@
 
     // ── Page Content (populated in later tasks) ──
     const pageData = {};
+
+    // Add to the existing pageData object (defined in Task 3)
+    pageData.intro = `
+    <h2 class="section-title">Introduction</h2>
+    <div class="section-title-bar"></div>
+
+    <p class="section-intro">
+      Laxmi Vilas Palace is the official residence of the Gaekwad royal family of Baroda and one of the grandest examples of 19th-century Indo-Saracenic architecture in India. Built between 1878 and 1890 for Maharaja Sayajirao Gaekwad III, it remains a living royal residence — one of very few Indian palaces where the original royal family still resides today.
+    </p>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-label">Location</div>
+        <div class="stat-value" style="font-size:1rem;">Vadodara, Gujarat</div>
+        <div class="stat-sub">India</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Completed</div>
+        <div class="stat-value">1890</div>
+        <div class="stat-sub">12 years to build</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Compound Area</div>
+        <div class="stat-value">500+ acres</div>
+        <div class="stat-sub">202 hectares</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Rooms</div>
+        <div class="stat-value">170</div>
+        <div class="stat-sub">Across 4 floors</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p><strong>At the time of its completion, Laxmi Vilas Palace was the largest private residence in the world</strong> — approximately four times the size of Buckingham Palace in London. Construction cost £180,000, an extraordinary sum for 1890.</p>
+    </div>
+
+    <p class="section-intro" style="margin-top:1.5rem;">
+      Designed by Major Charles Mant and completed by Robert Fellowes Chisholm, the palace blends Hindu, Mughal, Rajput, and Gothic European architectural vocabularies into a distinctive Indo-Saracenic whole. Unlike most Indian palaces converted into hotels or government institutions, the Gaekwad family continues to occupy approximately 75% of the palace, lending it a rare continuity of royal life spanning over 130 years.
+    </p>
+
+    <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:1rem; margin-top:1.5rem;">
+      <div class="card">
+        <div class="card-title">Architectural Style</div>
+        <div class="card-body">Indo-Saracenic Revival — a fusion of Hindu, Mughal, Rajput, Jain, and Gothic European traditions</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Cost of Construction</div>
+        <div class="card-body">£180,000 in 1890 — estimated ₹24,000 crore at current valuations</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Current Status</div>
+        <div class="card-body">Active royal residence of Samarjitsinh Gaekwad and family; partially open to the public</div>
+      </div>
+    </div>
+    `;
 
     // ── Map (populated in Task 8) ──
     let mapInstance = null;
