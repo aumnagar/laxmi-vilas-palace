@@ -456,6 +456,70 @@
       padding-bottom: 0.4rem;
       border-bottom: 1px solid var(--border);
     }
+
+    /* ── Table ── */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      margin: 1.5rem 0;
+    }
+
+    .data-table th {
+      text-align: left;
+      padding: 0.6rem 1rem;
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      border-bottom: 2px solid var(--accent);
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+    }
+
+    .data-table td {
+      padding: 0.65rem 1rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      vertical-align: top;
+    }
+
+    .data-table td:first-child {
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .data-table tr:last-child td { border-bottom: none; }
+
+    /* ── Card Grid ── */
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    @media (max-width: 640px) {
+      .card-grid-3, .card-grid-2 { grid-template-columns: 1fr; }
+      .stat-grid { grid-template-columns: 1fr; }
+    }
+
+    .subsection-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--text);
+      margin: 2rem 0 0.75rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--border);
+    }
   </style>
 </head>
 <body>
@@ -739,6 +803,110 @@
           <div class="timeline-event">Samarjitsinh Gaekwad crowned</div>
           <div class="timeline-detail">On June 22, 2012, Samarjitsinh Gaekwad was formally crowned in a traditional ceremony at the palace, becoming the current head of the Gaekwad royal family.</div>
         </div>
+      </div>
+    `;
+
+    pageData.architecture = `
+      <h2 class="section-title">Architecture</h2>
+      <div class="section-title-bar"></div>
+      <p class="section-intro">Laxmi Vilas Palace is the most significant example of Indo-Saracenic Revival architecture in Gujarat — a style invented by British architects in colonial India blending Hindu, Mughal, Rajput, Jain, and Gothic European traditions into a single cohesive whole.</p>
+
+      <div class="card-grid-2">
+        <div class="card">
+          <div class="card-title">Primary Architect</div>
+          <div class="card-body">Major Charles Mant (British Army engineer). Designed the palace and oversaw initial construction from 1878 until his death mid-project.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Completing Architect</div>
+          <div class="card-body">Robert Fellowes Chisholm. Took over from Mant and supervised construction through completion in 1890. Also notable for other major buildings across India.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Landscape Architect</div>
+          <div class="card-body">William Goldring, Royal Botanic Gardens, Kew, London. Designed the palace grounds including the Sunken Garden with marble and bronze sculptures.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Scale</div>
+          <div class="card-body">500+ acre compound. 3,00,000+ sq ft building footprint. 170 rooms across 4 floors. Three of Gujarat's first elevators installed.</div>
+        </div>
+      </div>
+
+      <p class="subsection-title">Architectural Wings</p>
+      <p class="section-intro" style="margin-bottom:1rem;">Each wing of the palace was designed with a distinct architectural vocabulary, reflecting social hierarchy and function:</p>
+      <div class="card-grid-3">
+        <div class="card">
+          <div class="card-title">Maharaja's Apartments</div>
+          <div class="card-body">Hindu martial architecture. Exterior styled after the fortress of Bharatpur — turrets, crenellations, and heroic scale. Emphasizes power and authority.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Public State Rooms</div>
+          <div class="card-body">Mughal vocabulary — symmetrical arched openings, ornate jharokha (balcony) windows, and pietra dura-style surface decoration.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Zenana (Ladies' Quarters)</div>
+          <div class="card-body">"A forest of domes and canopies" copied from the Jain temples of Gujarat — multiple small domed chattris with finials, cusped arches, and elaborate carved stone brackets.</div>
+        </div>
+      </div>
+
+      <p class="subsection-title">Notable Interior Spaces</p>
+      <div class="card-grid-2">
+        <div class="card">
+          <div class="card-title">Darbar Hall</div>
+          <div class="card-body">~5,000 sq ft ceremonial hall. Venetian mosaic floor (12 craftsmen, 18 months). Belgian stained-glass windows. Venetian crystal chandeliers. Double-height volume with ivory walls and golden arches. Used for concerts and formal events.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Gulabi (Pink) Room</div>
+          <div class="card-body">Private parlor of Maharani Chimnabai I. Decorated in pinks, creams, and beige with European Rococo-style murals depicting angels and cupids.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Veena Room</div>
+          <div class="card-body">Inspired by Ajanta Cave paintings. Rich in Indian artistic motifs and traditional decorative forms.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Pratap Shastragar (Royal Armoury)</div>
+          <div class="card-body">Houses historical weapons including swords attributed to Shivaji Maharaj, Aurangzeb, and Guru Gobind Singh.</div>
+        </div>
+      </div>
+
+      <p class="subsection-title">Palace vs. World's Great Residences</p>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Palace</th>
+            <th>Location</th>
+            <th>Compound Area</th>
+            <th>Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Laxmi Vilas Palace</td>
+            <td>Vadodara, India</td>
+            <td>500+ acres</td>
+            <td>Largest private residence in the world at completion (1890)</td>
+          </tr>
+          <tr>
+            <td>Buckingham Palace</td>
+            <td>London, UK</td>
+            <td>~42 acres</td>
+            <td>Official residence of the British monarch</td>
+          </tr>
+          <tr>
+            <td>Mysore Palace</td>
+            <td>Mysore, India</td>
+            <td>~72 acres</td>
+            <td>Another major Indo-Saracenic landmark</td>
+          </tr>
+          <tr>
+            <td>Umaid Bhawan Palace</td>
+            <td>Jodhpur, India</td>
+            <td>~26 acres</td>
+            <td>Last great palace built in India (1943)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <p>The palace's golden <strong>Songadh Stone</strong> exterior turns amber at sunrise and dusk. A tall central tower with a mounted red light was historically illuminated to signal that the royal family was in residence.</p>
       </div>
     `;
 
